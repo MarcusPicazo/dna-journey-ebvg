@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="author" content="Marco Escalona" />
     <meta name="copyright" content="© 2026 Marco Escalona" />
     <meta name="description" content="Proyecto de desarrollo web creado por Marco Escalona sobre la estructura del ADN para EBVG." />
@@ -22,13 +22,13 @@
     <div class="film-grain"></div>
     <div class="technical-overlay"></div>
 
-    <div class="calibration top-10 left-1/2 -translate-x-1/2 uppercase tracking-[0.2em]">
+    <div class="calibration calibration-title top-10 left-1/2 -translate-x-1/2 uppercase tracking-[0.2em]">
       Arch_Exp // DNA_Ref_03_BertaVonGlumer
     </div>
-    <div class="calibration bottom-10 left-10">
+    <div class="calibration calibration-coord bottom-10 left-10">
       COORD_X: <span id="val-x">0.00</span>
     </div>
-    <div class="calibration bottom-10 right-10">
+    <div class="calibration calibration-coord bottom-10 right-10">
       COORD_Y: <span id="val-y">0.00</span>
     </div>
 
@@ -46,33 +46,45 @@
     </div>
 
     <div id="start-screen" class="ui-layer pointer-events-auto">
-      <div id="start-content" class="max-w-5xl px-20 border-l-[1px] border-white/5 flex flex-col items-center text-center">
+      <div id="start-content" class="max-w-5xl px-6 sm:px-20 border-l-[1px] border-white/5 flex flex-col items-center text-center">
         <span class="text-orange-500 font-mono text-[10px] tracking-[0.8em] uppercase mb-8 block">Inscripción Académica</span>
         <h1 class="main-title font-bold">
           Explorador Molecular (Viaje ADN)
           <span class="school-name">de la escuela berta von glumer</span>
         </h1>
-        <p class="mt-12 max-w-lg text-lg leading-relaxed opacity-30 font-light italic serif">
+        <p class="mt-8 sm:mt-12 max-w-lg text-base sm:text-lg leading-relaxed opacity-30 font-light italic serif">
           Documentación digital de alta fidelidad para el estudio de la arquitectura genética humana. Una visualización técnica centrada en la precisión estructural.
         </p>
         <button class="btn-enter" onclick="startApp()">INICIAR ANÁLISIS</button>
-        <p class="start-subtitle" id="start-sub">.</p>
+        <p class="model-note">
+          Modelo ilustrativo de ADN-B (hélice derecha, ~10.5 pares por vuelta); no está a escala atómica.
+        </p>
+        <p class="nav-hint">Navega con la rueda, deslizando el dedo, con las flechas del teclado o con los botones ‹ ›</p>
         <p class="start-subtitle" id="start-sub">Por Marco Escalona</p>
       </div>
     </div>
 
-    <div id="info-popup" class="info-card">
+    <div id="info-popup" class="info-card" role="dialog" aria-modal="false" aria-labelledby="card-title">
+      <button id="card-close-x" class="card-close-x" type="button" aria-label="Cerrar" onclick="closeInspector()">&times;</button>
       <h3 id="card-title"></h3>
       <p id="card-text"></p>
       <div class="meta">
-        <div id="card-fact" class="mb-4"></div>
-        <button class="text-[9px] tracking-[0.4em] text-orange-400 font-bold uppercase hover:text-white transition-colors" onclick="closeInspector()">
+        <div id="card-fact" class="mb-3"></div>
+        <div class="card-source mb-4">
+          Fuente: <a id="card-source" href="#" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+        <button id="card-close" type="button" class="card-close-btn" onclick="closeInspector()">
           [ CERRAR REGISTRO ]
         </button>
       </div>
     </div>
 
     <div id="scroll-tracker"><div id="scroll-fill"></div></div>
+
+    <nav id="nav-controls" aria-label="Navegación por la hélice">
+      <button id="nav-prev" type="button" class="nav-btn" aria-label="Anterior">&lsaquo;<span class="nav-label">Anterior</span></button>
+      <button id="nav-next" type="button" class="nav-btn" aria-label="Siguiente"><span class="nav-label">Siguiente</span>&rsaquo;</button>
+    </nav>
 
     <div id="canvas-container"></div>
     <div id="nodes-container" class="ui-layer"></div>
